@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up • Pulse</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-hero">
+    <div class="logo">✦ Pulse</div>
+    <div>
+      <h1>Join the conversation.</h1>
+      <p>Create your free account in seconds. Share what matters, find your people.</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <h2>Create your account</h2>
+      <p class="sub">It only takes a minute</p>
+      <div class="error-msg" id="err"></div>
+      <form id="signupForm">
+        <div class="field"><label>Full name</label><input name="name" class="input" required placeholder="Jane Doe"></div>
+        <div class="field"><label>Email</label><input type="email" name="email" class="input" required placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input type="password" name="password" class="input" required minlength="6" placeholder="At least 6 characters"></div>
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </form>
+      <div class="divider">or</div>
+      <a href="/auth/google" class="btn btn-ghost">Sign up with Google</a>
+      <p class="alt">Already have an account? <a href="/login.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const r = await fetch('/auth/signup', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+  const j = await r.json();
+  if (r.ok) location.href = '/';
+  else { const err = document.getElementById('err'); err.textContent = j.error; err.classList.add('show'); }
+});
+</script>
+</body>
+</html>
